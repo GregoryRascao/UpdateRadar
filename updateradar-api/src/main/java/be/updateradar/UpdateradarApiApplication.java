@@ -1,4 +1,4 @@
-package updateradar_api;
+package be.updateradar;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
