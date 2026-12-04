@@ -1,6 +1,9 @@
 package be.updateradar.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,8 +22,9 @@ public class FeedSource {
     @Column(nullable = false, unique = true, length = 2048)
     private String url;
 
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 100)
-    private String category;
+    private FeedCategory category;
 
     @Column(nullable = false)
     private boolean enabled = true;
@@ -55,11 +59,11 @@ public class FeedSource {
         this.url = url;
     }
 
-    public String getCategory() {
+    public FeedCategory getCategory() {
         return category;
     }
 
-    public void setCategory(String category) {
+    public void setCategory(FeedCategory category) {
         this.category = category;
     }
 
@@ -81,5 +85,10 @@ public class FeedSource {
 
     public List<Article> getArticles() {
         return articles;
+    }
+
+    public void addArticle(Article article) {
+        articles.add(article);
+        article.setFeedSource(this);
     }
 }
