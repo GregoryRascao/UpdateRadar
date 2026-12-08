@@ -34,7 +34,7 @@ public class Article {
     @JoinColumn(name = "feed_source_id", nullable = false, foreignKey = @ForeignKey(name = "fk_article_feed_source"))
     private FeedSource feedSource;
 
-    protected Article() {
+    public Article() {
         // Constructeur requis par JPA.
     }
 

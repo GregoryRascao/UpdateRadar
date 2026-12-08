@@ -1,8 +1,6 @@
 package be.updateradar.entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
 
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -35,7 +33,7 @@ public class FeedSource {
     @OneToMany(mappedBy = "feedSource", fetch = FetchType.LAZY)
     private List<Article> articles = new ArrayList<>();
 
-    protected FeedSource() {
+    public FeedSource() {
         // Constructeur requis par JPA.
     }
 
