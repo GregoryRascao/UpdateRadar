@@ -1,0 +1,70 @@
+<section class="dashboard">
+    <header class="dashboard-header">
+        <div class="heading-copy">
+            <p class="eyebrow">YOUR DAILY BRIEF</p>
+            <h2>Latest articles</h2>
+            <p class="heading-description">Fresh ideas from the sources you follow.</p>
+        </div>
+        <span class="article-count">
+            <span class="count-dot" aria-hidden="true"></span>
+            {{ articles().length }} {{ articles().length === 1 ? 'article' : 'articles' }}
+        </span>
+    </header>
+
+    @if (isLoading()) {
+    <div class="dashboard-state" role="status">
+        <span class="loading-mark" aria-hidden="true"></span>
+        <p>Loading your latest articles…</p>
+    </div>
+    } @else if (errorMessage()) {
+    <div class="dashboard-state error-state" role="alert">
+        <span class="state-icon" aria-hidden="true">!</span>
+        <p>{{ errorMessage() }}</p>
+    </div>
+    } @else if (articles().length === 0) {
+    <div class="dashboard-state empty-state">
+        <span class="state-icon" aria-hidden="true">✦</span>
+        <h3>Your reading list is waiting</h3>
+        <p>There are no articles to show just yet. Check back soon for updates from your feeds.</p>
+    </div>
+    } @else {
+    <div class="article-list">
+        @for (article of articles(); track article.id) {
+        <a class="article-card" [href]="article.url" target="_blank" rel="noopener noreferrer">
+            <div class="article-meta">
+                <span class="category">{{ article.category }}</span>
+                <span class="source">
+                    <span class="source-mark" aria-hidden="true">{{ article.sourceName.charAt(0).toUpperCase() }}</span>
+                    {{ article.sourceName }}
+                </span>
+            </div>
+
+            <h3>{{ article.title }}</h3>
+
+            @if (article.description) {
+            <p class="article-description">{{ article.description }}</p>
+            }
+
+            <div class="article-footer">
+                <span class="article-date">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <rect x="2.25" y="3.5" width="11.5" height="10" rx="1.5" stroke="currentColor"
+                            stroke-width="1.3" />
+                        <path d="M5 2v3M11 2v3M2.5 6.5h11" stroke="currentColor" stroke-width="1.3"
+                            stroke-linecap="round" />
+                    </svg>
+                    {{ article.publishedAt ? (article.publishedAt | date:'dd/MM/yyyy') : 'Date unknown' }}
+                </span>
+                <span class="read-link">
+                    Read article
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </span>
+            </div>
+        </a>
+        }
+    </div>
+    }
+</section>

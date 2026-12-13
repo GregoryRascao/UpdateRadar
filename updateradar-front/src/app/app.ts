@@ -9,19 +9,7 @@ import { ApiInfo, ApiInfoService } from './core/services/api-info-service';
   templateUrl: './app.html',
 })
 export class App implements OnInit {
-  protected apiInfo: ApiInfo | null = null;
-  protected errorMessage: string | null = null;
-
-  private readonly apiInfoService = inject(ApiInfoService);
 
   ngOnInit(): void {
-    this.apiInfoService.getInfo().subscribe({
-      next: (info) => {
-        this.apiInfo = info;
-      },
-      error: () => {
-        this.errorMessage = "Unable to retrieve API information.";
-      },
-    })
   }
 }

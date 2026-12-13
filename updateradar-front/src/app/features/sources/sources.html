@@ -1,0 +1,128 @@
+<section class="sources-page">
+    <header class="page-header">
+        <div class="page-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path d="M5 18a2 2 0 0 1 2 2M5 12a8 8 0 0 1 8 8M5 6a14 14 0 0 1 14 14" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="5" cy="20" r="1" fill="currentColor" />
+            </svg>
+        </div>
+        <div>
+            <p class="eyebrow">YOUR READING LIST</p>
+            <h2>Feed sources</h2>
+            <p class="page-description">Bring your favorite tech publications together in one place.</p>
+        </div>
+    </header>
+
+    <form class="source-form" [formGroup]="sourceForm" (ngSubmit)="addSource()">
+        <div class="form-heading">
+            <div>
+                <h3>Add a source</h3>
+                <p>Connect an RSS feed to your personal radar.</p>
+            </div>
+            <span class="form-step">NEW FEED</span>
+        </div>
+
+        <div class="form-fields">
+            <div class="form-field">
+                <label for="name">Source name</label>
+                <input id="name" type="text" formControlName="name" placeholder="e.g. The Pragmatic Engineer"
+                    autocomplete="off" />
+                <p class="field-hint">A name that helps you recognize this publication.</p>
+
+                @if (sourceForm.controls.name.touched && sourceForm.controls.name.invalid) {
+                <p class="error-message" role="alert">Name is required (150 characters maximum).</p>
+                }
+            </div>
+
+            <div class="form-field">
+                <label for="url">RSS feed URL</label>
+                <input id="url" type="url" formControlName="url" placeholder="https://example.com/feed.xml"
+                    autocomplete="url" />
+                <p class="field-hint">Paste the feed's direct URL, starting with https://.</p>
+
+                @if (sourceForm.controls.url.touched && sourceForm.controls.url.invalid) {
+                <p class="error-message" role="alert">Please enter a valid HTTP or HTTPS URL.</p>
+                }
+            </div>
+
+            <div class="form-field category-field">
+                <label for="category">Category</label>
+                <select id="category" formControlName="category">
+                    @for (category of categories; track category) {
+                    <option [value]="category">{{ category }}</option>
+                    }
+                </select>
+                <p class="field-hint">Choose a topic to keep your feeds organized.</p>
+            </div>
+        </div>
+
+        <div class="form-footer">
+            <p class="privacy-note">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M8 1.8 13 4v3.4c0 3-2 5.5-5 6.8-3-1.3-5-3.8-5-6.8V4l5-2.2Z" stroke="currentColor"
+                        stroke-width="1.3" stroke-linejoin="round" />
+                    <path d="m6 7.8 1.3 1.3L10.2 6" stroke="currentColor" stroke-width="1.3"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Your sources are private to you.
+            </p>
+            <button type="submit" [disabled]="isSubmitting()">
+                {{ isSubmitting() ? 'Adding source…' : 'Add source' }}
+                @if (!isSubmitting()) {
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                }
+            </button>
+        </div>
+    </form>
+
+    @if (successMessage()) {
+    <p class="feedback-message success-message" role="status">{{ successMessage() }}</p>
+    }
+
+    @if (errorMessage()) {
+    <p class="feedback-message error-message" role="alert">{{ errorMessage() }}</p>
+    }
+
+    <section class="source-list" aria-labelledby="sources-heading">
+        <div class="list-heading">
+            <div>
+                <p class="eyebrow">YOUR COLLECTION</p>
+                <h3 id="sources-heading">Connected sources</h3>
+            </div>
+            <span class="source-count">{{ sources().length }} {{ sources().length === 1 ? 'source' : 'sources' }}</span>
+        </div>
+
+        @if (isLoading()) {
+        <p class="list-message">Loading your sources…</p>
+        } @else if (sources().length === 0) {
+        <div class="empty-state">
+            <div class="empty-icon" aria-hidden="true">＋</div>
+            <h4>Your radar is ready</h4>
+            <p>Add your first RSS feed above to start building your reading list.</p>
+        </div>
+        } @else {
+        <div class="source-grid">
+            @for (source of sources(); track source.id) {
+            <article class="source-item">
+                <div class="source-item-top">
+                    <span class="source-mark" aria-hidden="true">{{ source.name.charAt(0).toUpperCase() }}</span>
+                    <span class="source-status" [class.is-disabled]="!source.enabled">
+                        <span class="status-dot"></span>
+                        {{ source.enabled ? 'Active' : 'Paused' }}
+                    </span>
+                </div>
+                <h4>{{ source.name }}</h4>
+                <p class="source-url">{{ source.url }}</p>
+                <div class="source-item-bottom">
+                    <span class="category-tag">{{ source.category }}</span>
+                </div>
+            </article>
+            }
+        </div>
+        }
+    </section>
+</section>

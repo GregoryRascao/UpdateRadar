@@ -4,17 +4,5 @@
     <p>Personal Technical Watch</p>
   </header>
 
-  @if (errorMessage) {
-  <p role="alert">{{ errorMessage }}</p>
-  } @else if (apiInfo) {
-  <section>
-    <p>Application: {{ apiInfo.application }}</p>
-    <p>Status: {{ apiInfo.status }}</p>
-    <p>Message: {{ apiInfo.message }}</p>
-  </section>
-  } @else {
-  <p>Chargement des informations...</p>
-  }
-
   <router-outlet />
 </main>
