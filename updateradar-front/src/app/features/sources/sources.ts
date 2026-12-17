@@ -18,6 +18,9 @@ export class Sources implements OnInit {
   private readonly feedSourceService = inject(FeedSourceService);
   private readonly formbuilder = inject(FormBuilder);
 
+  fetchingSourceId = signal<number | null>(null);
+  fetchMessage = signal<string | null>(null);
+
 
   sources = signal<FeedSource[]>([]);
   isLoading = signal(true);
@@ -93,6 +96,29 @@ export class Sources implements OnInit {
             : 'Unable to add source.'
         );
         this.isSubmitting.set(false);
+      }
+    });
+  }
+
+  fetchArticles(sourceId: number): void {
+    if (this.fetchingSourceId() !== null) {
+      return;
+    }
+
+    this.fetchingSourceId.set(sourceId);
+    this.fetchMessage.set(null);
+
+    this.feedSourceService.fetchArticles(sourceId).subscribe({
+      next: (articles) => {
+        this.fetchMessage.set(
+          `${articles.length} new article(s) retrieved.`
+        );
+        this.fetchingSourceId.set(null);
+      },
+      error: (error) => {
+        console.error('Failed to fetch articles:', error);
+        this.fetchMessage.set('Unable to fetch articles.');
+        this.fetchingSourceId.set(null);
       }
     });
   }

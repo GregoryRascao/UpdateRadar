@@ -62,11 +62,12 @@
                 <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path d="M8 1.8 13 4v3.4c0 3-2 5.5-5 6.8-3-1.3-5-3.8-5-6.8V4l5-2.2Z" stroke="currentColor"
                         stroke-width="1.3" stroke-linejoin="round" />
-                    <path d="m6 7.8 1.3 1.3L10.2 6" stroke="currentColor" stroke-width="1.3"
-                        stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="m6 7.8 1.3 1.3L10.2 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"
+                        stroke-linejoin="round" />
                 </svg>
                 Your sources are private to you.
             </p>
+
             <button type="submit" [disabled]="isSubmitting()">
                 {{ isSubmitting() ? 'Adding source…' : 'Add source' }}
                 @if (!isSubmitting()) {
@@ -83,6 +84,10 @@
     <p class="feedback-message success-message" role="status">{{ successMessage() }}</p>
     }
 
+    @if (fetchMessage()) {
+    <p class="feedback-message" role="status">{{ fetchMessage() }}</p>
+    }
+
     @if (errorMessage()) {
     <p class="feedback-message error-message" role="alert">{{ errorMessage() }}</p>
     }
@@ -93,7 +98,9 @@
                 <p class="eyebrow">YOUR COLLECTION</p>
                 <h3 id="sources-heading">Connected sources</h3>
             </div>
-            <span class="source-count">{{ sources().length }} {{ sources().length === 1 ? 'source' : 'sources' }}</span>
+            <span class="source-count">
+                {{ sources().length }} {{ sources().length === 1 ? 'source' : 'sources' }}
+            </span>
         </div>
 
         @if (isLoading()) {
@@ -109,16 +116,25 @@
             @for (source of sources(); track source.id) {
             <article class="source-item">
                 <div class="source-item-top">
-                    <span class="source-mark" aria-hidden="true">{{ source.name.charAt(0).toUpperCase() }}</span>
+                    <span class="source-mark" aria-hidden="true">
+                        {{ source.name.charAt(0).toUpperCase() }}
+                    </span>
+
                     <span class="source-status" [class.is-disabled]="!source.enabled">
                         <span class="status-dot"></span>
                         {{ source.enabled ? 'Active' : 'Paused' }}
                     </span>
                 </div>
+
                 <h4>{{ source.name }}</h4>
                 <p class="source-url">{{ source.url }}</p>
+
                 <div class="source-item-bottom">
                     <span class="category-tag">{{ source.category }}</span>
+
+                    <button type="button" (click)="fetchArticles(source.id)" [disabled]="fetchingSourceId() !== null">
+                        {{ fetchingSourceId() === source.id ? 'Fetching…' : 'Fetch articles' }}
+                    </button>
                 </div>
             </article>
             }

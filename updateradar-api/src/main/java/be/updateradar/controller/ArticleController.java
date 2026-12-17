@@ -4,7 +4,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import be.updateradar.dto.ArticleResponse;
-import be.updateradar.entity.Article;
 import be.updateradar.service.ArticleService;
 
 import java.util.List;

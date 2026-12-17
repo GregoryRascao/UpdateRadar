@@ -2,6 +2,7 @@ import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { FeedSource, FeedSourceRequest } from "../models/feed-source.model";
+import { Article } from "../models/article.model";
 
 @Injectable({
     providedIn: 'root'
@@ -16,5 +17,12 @@ export class FeedSourceService {
 
     createSource(source: FeedSourceRequest): Observable<FeedSource> {
         return this.http.post<FeedSource>(this.apiUrl, source);
+    }
+
+    fetchArticles(sourceId: number): Observable<Article[]> {
+        return this.http.post<Article[]>(
+            `${this.apiUrl}/${sourceId}/fetch`,
+            {}
+        );
     }
 }
